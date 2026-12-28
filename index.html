@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khashayar, freelance video editor</title>
+<meta name="description" content="Video editor for experts who teach on camera. Cut, graphics and sound, so your point is easy to follow.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f5f3;--ink:#121212;--soft:#5f5f5b;--line:#d9d9d5;--blue:#2450e0;--head:"Schibsted Grotesk",Inter,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1360px;margin:auto;padding:0 max(3vw,18px)}
+h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,4.4vw,60px)}
+.btn{display:inline-flex;align-items:center;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:14px 22px;font-weight:500;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1a3fbd}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.top b{font:600 20px/1 var(--head);letter-spacing:-.02em;margin-right:auto}
+.top b a{text-decoration:none}
+.top nav{display:flex;gap:28px}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:.35em}
+.top .btn{padding:12px 18px}
+
+/* start: full-width photo, text on its empty left side */
+.top{background:#dfe2ea;transition:background .25s}.top.solid{background:var(--bg)}
+.start{padding:0}
+.hero{position:relative;margin:0 calc(50% - 50vw);height:clamp(500px,calc(100svh - 72px),62vw);background:#dfe2ea}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0}
+.hero .copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:40px}
+h1{font-size:clamp(48px,7vw,112px);letter-spacing:-.055em;line-height:.94;margin-left:-.04em}
+.copy .name{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#494b55;margin-bottom:22px}
+.copy .name::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.copy .lede{margin-top:28px;font-size:clamp(21px,2.1vw,29px);line-height:1.35;color:#23242b}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.acts .btn{padding:17px 26px;border:1px solid var(--blue)}
+.acts .btn.ghost{background:transparent;color:var(--ink);border-color:#8d909c}.acts .btn.ghost:hover{background:#ffffff8c}
+
+.copy .proof{margin-top:24px;font-size:16px;color:#3c3d45}.proof b{font:600 26px/1 var(--head);letter-spacing:-.03em;color:var(--ink);margin-right:4px}
+.about p{max-width:36em;margin-top:22px;font-size:clamp(20px,1.8vw,25px);line-height:1.45}
+
+.about h2{font-size:clamp(34px,3.6vw,52px)}
+.tools{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tools li{border:1px solid #e6e8ee;border-radius:16px;padding:26px;background:#fff}
+.tools i{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:600 22px/1 var(--head);font-style:normal;margin-bottom:22px}
+.tools h3{font:600 21px/1.25 Inter,sans-serif;letter-spacing:-.01em;margin-bottom:10px}.tools p{color:var(--soft)}
+#tools{padding-bottom:clamp(56px,6vw,88px);scroll-margin-top:0}
+@media(max-width:1000px){.tools{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr)}}
+
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start}
+.about .face{display:block;width:100%;height:auto;border-radius:18px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.about .face{max-width:440px}}
+
+.fields{list-style:none;padding:clamp(28px,3.5vw,48px) 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;font:500 clamp(26px,3.6vw,52px)/1.1 var(--head);letter-spacing:-.035em}
+.fields li{display:flex;align-items:center;gap:14px}.fields li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}
+@media(max-width:900px){.fields{justify-content:flex-start}}
+
+/* films */
+section.part{padding-top:clamp(72px,9vw,132px)}
+.sub{color:var(--soft);margin-top:12px;max-width:62ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 24px;margin-top:34px}
+section.part{scroll-margin-top:-48px}
+.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(18,18,18,.09)}
+.card{display:block;align-self:start;width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.pic{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#dcdcd8}
+.pic img,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic video{opacity:0}.pic.run video{opacity:1}
+.card .t{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:14px;font:500 clamp(21px,1.9vw,26px)/1.15 var(--head);letter-spacing:-.025em}
+.card .t span+span{font:400 15px/1 Inter,sans-serif;letter-spacing:0;color:var(--soft);font-variant-numeric:tabular-nums}
+.card:hover .t span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.card small{display:block;font-size:15px;color:var(--soft);margin-top:5px}
+.card.mark .pic{outline:3px solid var(--blue);outline-offset:4px}
+#shorts{background:#f3f6fc;box-shadow:0 0 0 100vmax #f3f6fc;clip-path:inset(0 -100vmax);padding-block:clamp(56px,6vw,88px);margin-top:clamp(72px,9vw,132px);scroll-margin-top:0}
+.part p.eyebrow,.end p.eyebrow{margin:0 0 14px;max-width:none;line-height:1.5;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}.end p.eyebrow{color:#c6c6c0}.end .eyebrow::before{background:#6f8fff!important}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.row{position:relative;margin-top:40px}
+.shorts{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px;margin:-8px;scroll-padding-inline:8px}
+.shorts .card{flex:0 0 calc((100% - 66px)/4);scroll-snap-align:start}
+.arrow{position:absolute;top:40%;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue);font:500 28px/1 Inter,sans-serif;box-shadow:0 4px 14px rgba(18,18,18,.18);cursor:pointer}
+.arrow.prev{left:-24px}.arrow.next-short{right:-24px}
+.arrow:disabled{opacity:0;pointer-events:none}
+.shorts .pic{aspect-ratio:9/16;border-radius:12px}
+.shorts .card .t{justify-content:flex-start;font:600 18px/1.25 Inter,sans-serif;letter-spacing:-.01em}
+.shorts .card small{margin-top:3px}
+.tag{position:absolute;z-index:1;top:10px;left:10px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:500;line-height:1}
+.play{position:absolute;z-index:1;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:opacity .2s}
+.play::after{content:"";position:absolute;left:22px;top:18px;border-left:16px solid var(--blue);border-block:10px solid transparent}
+.pic.run .play{opacity:0}
+
+/* services */
+.serv{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.serv li{border:1px solid #e6e8ee;border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;background:#fff}
+.no{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#eaf1fd;color:var(--blue);font-weight:600;margin-bottom:22px}
+.serv h3{font:600 21px/1.25 Inter,sans-serif;letter-spacing:-.01em;margin-bottom:12px}
+.serv p,.topics{color:var(--soft)}.topics{margin-top:24px}
+
+/* how */
+.how{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+.trial{margin-top:18px;background:#fff;border:1px solid #e6e8ee;border-radius:16px;padding:clamp(28px,4vw,48px);text-align:center}.trial h3{font:500 clamp(26px,3vw,38px)/1.15 var(--head);letter-spacing:-.03em;margin-bottom:12px}.trial p{color:var(--soft)}.trial .acts{justify-content:center;margin-top:26px}
+
+.trial .msg{gap:10px;background:#fff;color:var(--ink);border:1px solid var(--line)}.trial .msg:hover{background:var(--bg)}.msg svg{width:24px;height:24px;flex:none}
+
+.trial .addr{margin-top:18px;font-size:15px;overflow-wrap:anywhere}.addr span{color:var(--ink);user-select:all}
+
+.end{background:var(--ink);color:#fff;margin-top:clamp(80px,10vw,140px);padding:clamp(48px,6vw,88px) 0 32px}
+.end p{color:#c6c6c0;margin:18px 0 12px}
+.end .mail{font:500 clamp(21px,3vw,42px)/1.2 var(--head);letter-spacing:-.03em;overflow-wrap:anywhere;text-underline-offset:.16em;text-decoration-thickness:2px}
+.end .fine{font-size:14px;color:#a3a39d;margin-top:clamp(40px,5vw,72px);max-width:80ch}
+
+/* window with the full film */
+dialog{border:0;padding:0;margin:auto;color:var(--ink);background:radial-gradient(120% 140% at 22% 0%,#f6f2ea 0%,#eee8dc 50%,#e4dccc 100%);border-radius:18px;width:min(1320px,96vw,calc((100dvh - 180px)*2.5));max-width:none;max-height:97dvh;overflow:auto}
+dialog.v{width:min(1240px,96vw,calc((100dvh - 180px)*2.05))}
+dialog::backdrop{background:rgba(15,15,14,.72)}
+.win{display:grid;grid-template-columns:minmax(0,69fr) minmax(0,31fr);gap:16px 28px;padding:18px 22px 20px}
+.v .win{grid-template-columns:minmax(0,64fr) minmax(0,36fr)}
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.bar b{font:500 23px/1.15 var(--head);letter-spacing:-.02em;margin-right:auto}
+.bar button{flex:none;background:none;border:1px solid #b5ab98;border-radius:8px;padding:11px 16px;font:500 15px/1 Inter,sans-serif;cursor:pointer}
+.bar button:hover{background:#fff8}
+.film video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;box-shadow:0 14px 44px rgba(60,52,36,.2)}
+.side{display:flex;flex-direction:column;gap:16px}
+.note{position:relative;flex:1;min-height:200px;overflow:hidden}
+.note p{position:absolute;inset:0 0 auto 0;font:500 clamp(22px,2vw,30px)/1.2 var(--head);letter-spacing:-.025em;transition:transform .7s cubic-bezier(.8,0,.2,1)}
+.note p.in{transform:translateY(calc(100% + 420px))}.note p.out{transform:translateY(calc(-100% - 20px))}
+.orig span,.pair span{font-weight:600;font-size:15px;color:#4a4943}
+.orig span{display:block;margin-bottom:7px}
+.orig video{display:block;width:100%;aspect-ratio:16/9;border-radius:9px;box-shadow:0 5px 17px rgba(60,52,36,.2)}
+.orig.off{visibility:hidden}
+.parts{grid-column:1/-1;display:flex;gap:4px}
+.parts button{height:26px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.parts i{display:block;width:100%;height:6px;border-radius:9px;background:#c9bda7;overflow:hidden}
+.parts i::after{content:"";display:block;height:100%;width:calc(var(--f,0)*100%);background:var(--ink)}
+/* vertical: the edit moves left, the original comes out from under it. Laid out at the end places; .start = both in the middle */
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;--es:translate(34.4%,-9.375%) scale(1.125);--rs:translate(-120.4%,-64.06%) scale(1.6875)}
+.pair{position:absolute;aspect-ratio:9/16;transform-origin:0 0;transition:transform 1.2s cubic-bezier(.8,0,.2,1)}
+.pair video{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 7px 22px rgba(60,52,36,.2)}
+.pair span{position:absolute;left:0;bottom:calc(100% + 5px);line-height:1.2}
+.pair.edit{left:16%;top:8.33%;width:37.5%}.pair.raw{left:59%;top:37.96%;width:25%}
+.pair.edit.start{padding:0;transform:var(--es)}.pair.raw.start{padding:0;transform:var(--rs)}
+.none{position:absolute;inset:0;border-radius:12px;border:1.5px dashed #b0a48d;display:none;place-items:center;text-align:center;padding:12px;font-size:15px;line-height:1.35;color:#4a4943}
+.pair.gone video{visibility:hidden}.pair.gone .none{display:grid}
+
+@media(max-width:900px){
+ .top nav{display:none}
+ .hero{height:auto;margin-bottom:0}
+ .hero .copy{height:auto;padding-top:28px;padding-bottom:0}
+ .hero img{position:static;display:block;height:auto;aspect-ratio:1/1}
+ .row{margin-top:28px}.arrow{display:none}.shorts{scroll-snap-type:x proximity;gap:14px}
+ .shorts .card{flex:0 0 min(64vw,270px);scroll-snap-align:start}
+ .serv{grid-template-columns:minmax(0,1fr)}
+ .how{grid-template-columns:1fr 1fr}
+ .win,.v .win{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px}
+ dialog,dialog.v{width:96vw}
+ .parts{order:3}.side{order:4}.note{min-height:112px}.orig{width:60%}
+}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:34px}.how{grid-template-columns:minmax(0,1fr)}.bar b{font-size:18px}.bar button{padding:10px 12px}}
+@media(max-width:520px){.stage{aspect-ratio:9/10;--es:translate(26.3%,-8.93%) scale(1.116);--rs:translate(-130.1%,-79.4%) scale(1.838)}.pair.edit{left:4%;top:8%;width:56%}.pair.raw{left:63%;top:43.2%;width:34%}.none{font-size:13px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pair,.note p{transition:none}}
+</style></head><body>
+
+<div class="top"><div class="wrap"><b><a href="#top">Khashayar</a></b><nav><a href="#work">YouTube</a><a href="#shorts">Shorts</a><a href="#tools">Tools</a><a href="#services">What I do</a><a href="#how">How I work</a><a href="#about">About</a></nav><a class="btn" href="#contact">Contact me</a></div></div>
+
+<main class="wrap" id="top">
+<section class="start">
+ <div class="hero"><div class="wrap copy"><p class="name">Khashayar · Video editor</p><h1>Be seen.<br>Be valued.</h1>
+ <p class="lede">I edit videos for experts<br>who teach on camera.</p><div class="acts"><a class="btn" href="#contact">Send me a video</a><a class="btn ghost" href="#work">See my work</a></div><p class="proof"><b>700+</b> short videos edited in 3 years</p></div>
+ <img src="media/me.jpg" width="2092" height="1176" alt="Khashayar"></div>
+ <ul class="fields" aria-label="Main fields"><li>Business</li><li>Real estate</li><li>Finance</li><li>Psychology</li></ul>
+</section>
+
+<section class="part" id="work"><p class="eyebrow">Work</p><h2>YouTube videos</h2><p class="sub">Open a film to see it next to the original, with the reason for each edit.</p><div class="grid"></div></section>
+
+<section class="part" id="shorts"><p class="eyebrow">Short videos</p><h2>700+ short videos edited.</h2><p class="sub">Paid client work for content agencies. Tap a video to see it next to the raw footage.</p>
+<div class="row"><button class="arrow prev" aria-label="Previous video">&#8249;</button><div class="shorts"></div><button class="arrow next-short" aria-label="Next video">&#8250;</button></div></section>
+
+<section class="part" id="tools"><p class="eyebrow">Tools</p><h2>Tools I use</h2><p class="sub">I use AI to work faster and try more ideas. The taste and the final decisions come from my own experience. If you don't want AI on your video, just tell me.</p><ul class="tools">
+<li><i style="background:#00005b;color:#9999ff">Pr</i><h3>Premiere Pro</h3><p>Cutting, pacing, sound and color.</p></li>
+<li><i style="background:#00005b;color:#9999ff">Ae</i><h3>After Effects</h3><p>Explainer graphics, B-roll, motion, captions and design.</p></li>
+<li><i style="background:#d97757;color:#fff">C</i><h3>Claude</h3><p>Planning, a faster process and better visual quality.</p></li>
+<li><i style="background:#151515;color:#fff">F</i><h3>Google Flow</h3><p>Images and B-roll.</p></li></ul></section>
+
+<section class="part" id="services"><p class="eyebrow">What I do</p><h2>What I can do for you</h2><ul class="serv">
+<li><span class="no">1</span><h3>Plan and direct</h3><p>I ask the right questions, get what I need from you, then plan and direct the video.</p></li>
+<li><span class="no">2</span><h3>Cut and clean up</h3><p>Tight cuts, clean sound and corrected color.</p></li>
+<li><span class="no">3</span><h3>Show the idea</h3><p>Moving graphics and the images you ask for, so your viewers understand more and enjoy watching.</p></li>
+</ul></section>
+
+<section class="part" id="how"><p class="eyebrow">Process</p><h2>How I work</h2><ol class="serv how">
+<li><span class="no">1</span><h3>You send it</h3><p>Your footage, and one video whose style you like.</p></li>
+<li><span class="no">2</span><h3>We agree</h3><p>You get a fixed price and a delivery date before I start.</p></li>
+<li><span class="no">3</span><h3>I edit</h3><p>You get a full edit: cut, graphics and sound.</p></li>
+<li><span class="no">4</span><h3>You adjust</h3><p>Two rounds of changes, then the final files.</p></li></ol>
+<div class="trial"><h3>Not sure I'm the right editor for you?</h3><p>The best way to find out is to see your own footage edited.<br>Your first trial is free: up to 60 seconds, one round of changes.</p><div class="acts"><a class="btn msg" href="https://wa.me/Khashayar_editor?text=Hi%20Khashayar%2C%20I%27d%20like%20a%20free%20trial%20edit%20to%20see%20if%20we%20can%20work%20together." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 1a11 11 0 0 0-9.500 16.500L1 23l5.700-1.500A11 11 0 1 0 12 1z"/><path fill="#fff" transform="translate(5.400 5.400) scale(.55)" d="M6.62 10.79c1.44 2.830 3.76 5.140 6.590 6.590l2.200-2.200c.27-.27.67-.36 1.020-.240 1.120.37 2.330.57 3.570.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.610 21 3 13.390 3 4c0-.55.45-1 1-1h3.500c.55 0 1 .45 1 1 0 1.250.2 2.450.57 3.570.11.35.03.74-.25 1.020l-2.200 2.200z"/></svg>WhatsApp</a><a class="btn msg" href="https://t.me/Khashayar_editor?text=Hi%20Khashayar%2C%20I%27d%20like%20a%20free%20trial%20edit%20to%20see%20if%20we%20can%20work%20together." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#229ED9"/><path fill="#fff" d="M5.200 11.600l11.900-4.600c.6-.2 1.1.15.9 1l-2 9.500c-.15.7-.55.85-1.1.55l-3.050-2.250-1.450 1.400c-.2.2-.3.3-.6.3l.2-3.100 5.600-5.050c.25-.2-.05-.35-.4-.15l-6.900 4.350-3-.95c-.65-.2-.65-.65-.1-1z"/></svg>Telegram</a><a class="btn msg" href="mailto:khashayarhajizadeh789@gmail.com?subject=Free%20trial%20edit&amp;body=Hi%20Khashayar%2C%20I%27d%20like%20a%20free%20trial%20edit%20to%20see%20if%20we%20can%20work%20together."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2450e0" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 6.500l9 7 9-7"/></svg>Email</a></div><p class="addr">Or write to <span>khashayarhajizadeh789@gmail.com</span></p></div></section>
+<section class="part about" id="about"><img class="face" src="media/me-about.jpg" width="995" height="1244" alt="Khashayar leaning on a wall"><div><p class="eyebrow">About</p><h2>I'm an editor, motion designer and AI expert.</h2>
+<p>I've been editing for three years: more than 700 short videos, most of them people talking to camera. That taught me where viewers get lost, and how to keep a point clear.</p>
+<p>Now I bring that to longer YouTube videos.</p></div></section>
+</main>
+
+<footer class="end" id="contact"><div class="wrap"><p class="eyebrow">Contact</p><h2>Send me a video</h2><p>I'll tell you the first thing I would change.</p>
+<a class="mail" href="mailto:khashayarhajizadeh789@gmail.com">khashayarhajizadeh789@gmail.com</a>
+<p class="fine">The four YouTube films are personal re-edits of other creators' videos, made to show my work. They were never published on those channels, and I am not affiliated with them.</p></div></footer>
+
+<dialog aria-labelledby="wt"></dialog>
+
+<script>{
+// Files per film in media/: <id>.mp4 full edit, <id>-original.mp4, <id>-loop.mp4 silent part of the edit, <id>-card.jpg.
+// raw(t): the same moment in the original, or -1 where there is none. notes: [second it starts, text]. Texts of the long films: approved, edit-notes.md.
+const films=[
+{id:'jennifer',t:'Who should see your home appraisal?',from:'Jennifer Beeston',time:'1:34',raw:t=>t<7.6?t:t<14.4?-1:t-6.3,notes:[
+[0,'Opens on the question agents keep asking her. No greeting first.'],
+[7.6,'A short teaser says who she is, so she can go straight to her point.'],
+[16.5,'Who is the appraisal for? Two icons answer it while she says it.'],
+[28.5,'This is her rule, so it is the only line in a red box.'],
+[33,'Now she tells a story. The picture stays on her face, with one cutaway.'],
+[69,'The picture goes dark here, because this is the exception to her rule.'],
+[76,'Two questions are easy to miss by ear. Now you can read both.'],
+[85,'It ends on her face, for the advice she wants you to remember.']]},
+{id:'orion',t:'Kill the romance',from:'Orion Taraban / PsycHacks',time:'0:52',raw:t=>t,notes:[
+[0,"Opens on what he used to believe. The rest of the video takes it apart."],
+[2.7,"He names three things. The list keeps all three in view."],
+[6.7,"Full screen for one line: this is the belief that goes wrong."],
+[10.3,"Back to his face. What he hoped for needs no graphic."],
+[17,"One small slash shows that it didn't go as he expected."],
+[19.7,"Only his face here. He is explaining the lesson he got wrong."],
+[26.1,"He keeps trying harder. The messages get longer and no reply comes."],
+[37.7,"He starts to doubt himself. No graphics here, only his face."]]},
+{id:'dan',t:'Grow without more money',from:'Dan Martell',time:'1:09',raw:t=>t<6.76||t>=11.47?t:-1,notes:[
+[0,"Opens on a problem the viewer has: you are your own assistant."],
+[6.8,"A fast teaser says who he is, in under five seconds."],
+[11.5,"Now it slows down. He says what you will learn, and nothing distracts from it."],
+[20.5,"First what hiring is not for, then what it is for. The chart turns into a clock."],
+[26.4,"Three steps are hard to hold in your head. The ladder shows where you are."],
+[38.3,"He asks you a question. The picture leaves you alone with it."],
+[46.8,"Third step. The first two stay on screen, so you don't lose them."],
+[51,"Busy, then empty, then marketing again. One line shows the cycle."],
+[62,"It ends on him, with the reason to do all this."]]},
+{id:'shane',t:'Free grants, without the middleman',from:'Shane Hummus',time:'1:07',raw:t=>t<5.13?t+.133:t+.267,notes:[
+[0,"Opens on what you lose. Time, money and energy run out as he names them."],
+[5.1,"The icons go. He makes his point straight to you."],
+[14.9,"This is the promise of the video, so it gets the loudest graphic."],
+[17.4,"Three places to ask. One map will hold them all."],
+[28.4,"Why would a city office help you? Two reasons, one card each."],
+[34.3,"Each new route starts from you, so the three stay easy to compare."],
+[48.7,"No face here. What matters is who calls whom, and who gets paid."],
+[63.5,"It ends on him: you can make the same call yourself, for free."]]},
+// shorts: paid work, no client names. Note texts NOT approved yet.
+{id:'spy',v:1,tag:'Property ad',sub:'Spy-film titles and color',t:'The girl who knows too much',time:'0:22',raw:t=>t,notes:[
+[0,'A title and a hand-drawn circle turn a property ad into a spy film.'],
+[3.7,'Her secret is typed out, and the color drops to black and white.'],
+[6.3,'Now it is about the property, so the words that matter get big.'],
+[13.7,'What should the viewer do? Her request gets its own words.'],
+[19.1,'It ends the way it began: no color, and one typed line.']]},
+{id:'map',v:1,tag:'Map',sub:'A map built from scratch',t:'Google Maps, explain yourself',time:'0:20',raw:t=>t<1.9||t>10.5?t:-1,none:'No footage here. I built this map from scratch.',notes:[
+[0,'He talks to Google Maps, so the video opens on a map.'],
+[2.2,'Each place drops onto the map when he names it.'],
+[10.4,'The map breaks away, and he is standing in the place he talked about.'],
+[14,'He asks you to save the location, so it stays on screen.']]},
+{id:'mistake',v:1,tag:'Talking head',sub:'Titles you can follow without sound',t:'The biggest mistake',time:'0:13',raw:t=>t,notes:[
+[0,'His experience comes first, so the number 15 lights up.'],
+[3.4,'The mistake stays behind him while he explains it.'],
+[10.4,'One short line at a time. You can follow it without sound.']]},
+{id:'hiring',v:1,tag:'Hiring ad',sub:'One offer per shot',t:'We are hiring',time:'0:16',raw:t=>t,notes:[
+[0,'The news comes first: we are hiring.'],
+[2.1,'Who they want, in two words, changing as she moves.'],
+[4.7,'Then what the team offers, one thing per shot.'],
+[13.5,'It ends on what to do: apply now.']]},
+{id:'hotel',v:1,tag:'Property',sub:'Facts you can see',t:'A hotel without guests',time:'0:35',raw:t=>t,notes:[
+[0,'Her back to the camera and one huge number. Who pays that much?'],
+[6,'She turns around for the twist.'],
+[9,'The tower and the map appear beside her only when she names them.'],
+[17,'A list of facilities is hard to hear. Full screen, one card for each.'],
+[27,'Back to her for the answer and the offer.']]},
+{id:'game',v:1,tag:'Hook',sub:'A guessing game as the opening',t:'Guess the city',time:'0:19',raw:t=>t<2.75?-1:t,none:'No footage here. This opening is animation.',notes:[
+[0,'It opens as a game: a search bar with three wrong answers.'],
+[2.75,'Each place gets its own card and its own wrong guess.'],
+[11.1,'The guesses are crossed out and the real answer fills the screen.'],
+[14.4,'Full frame for the invitation, ending on what to do next.']]},
+{id:'later',v:1,tag:'Investment',sub:'One word, built up to',t:'The word that costs millions',time:'0:19',raw:t=>t,notes:[
+[0,'A mystery first: one word has cost people millions.'],
+[5,'Three wrong guesses, each with its own picture.'],
+[8.4,'The answer is the word on screen every time he repeats it.'],
+[16.1,'It ends with what to do instead of waiting.']]}
+];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(hover:none)').matches;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+// cards
+const card=f=>`<button class="card" id="c-${f.id}" data-id="${f.id}"><span class="pic">${f.v?`<span class="tag">${f.tag}</span><span class="play"></span>`:''}<img src="media/${f.id}-card.jpg" alt=""><video src="media/${f.id}-loop.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span><span class="t"><span>${f.t}</span>${f.v?'':`<span>${f.time}</span>`}</span><small>${f.v?f.sub:`Personal re-edit. Original: ${f.from}`}</small></button>`;
+$('.grid').innerHTML=films.filter(f=>!f.v).map(card).join('');
+$('.shorts').insertAdjacentHTML('beforeend',films.filter(f=>f.v).map(card).join(''));
+{const s=$('.shorts'),p=$('.arrow.prev'),n=$('.arrow.next-short'),set=()=>{p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft>s.scrollWidth-s.clientWidth-4},go=d=>s.scrollBy({left:d*(s.firstElementChild.offsetWidth+parseFloat(getComputedStyle(s).columnGap)),behavior:calm?'auto':'smooth'});
+p.onclick=()=>go(-1);n.onclick=()=>go(1);s.addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set()}
+const run=(c,on)=>{const v=$('video',c);if(on&&!calm){v.play().then(()=>$('.pic',c).classList.add('run')).catch(()=>{})}else{v.pause();$('.pic',c).classList.remove('run');if(v.readyState)v.currentTime=0}};
+$$('.card').forEach(c=>{
+ if(!touch){c.onmouseenter=()=>run(c,true);c.onmouseleave=()=>run(c,false);c.onfocus=()=>run(c,true);c.onblur=()=>run(c,false)}
+ c.onclick=()=>open(c.dataset.id)});
+if(touch){const mid=new IntersectionObserver(es=>es.forEach(e=>run(e.target,e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});$$('.card').forEach(c=>mid.observe(c))}
+
+// window: full film with sound, the original in time beside it, one note per part
+const win=$('dialog');let tick=0;
+function open(id){
+ const i=films.findIndex(f=>f.id===id),f=films[i];if(!f)return;
+ cancelAnimationFrame(tick);$$('.card').forEach(c=>run(c,false));
+ win.className=f.v?'v':'';
+ const film=`<video class="main" src="media/${id}.mp4" poster="media/${id}-card.jpg" controls playsinline autoplay></video>`,orig=`<video class="o" src="media/${id}-original.mp4" muted playsinline preload="auto"></video>`;
+ win.innerHTML=`<div class="win"><div class="bar"><b id="wt">${f.t}</b><button class="next">Next film</button><button class="shut">Close</button></div>
+ ${f.v?`<div class="stage"><div class="pair raw start"><span>Raw footage</span>${orig}<div class="none">${f.none||''}</div></div><div class="pair edit start"><span>My edit</span>${film}</div></div>`:`<div class="film">${film}</div>`}
+ <div class="side"><div class="note" aria-live="polite"></div>${f.v?'':`<div class="orig"><span>Original</span>${orig}</div>`}</div><div class="parts"></div></div>`;
+ if(!win.open)win.showModal();document.body.classList.add('locked');history.replaceState(null,'','#'+id);win.scrollTop=0;
+ const v=$('.main',win),o=$('.o',win),box=$('.note',win),parts=$('.parts',win),L=f.notes,end=k=>k+1<L.length?L[k+1][0]:v.duration||L[k][0]+6;let c=-1;
+ $('.shut',win).onclick=()=>win.close();$('.next',win).onclick=()=>open(films[(i+1)%films.length].id);
+ if(f.v)v.addEventListener('playing',()=>setTimeout(()=>$$('.start',win).forEach(x=>x.classList.remove('start')),700),{once:true});
+ v.play().catch(()=>$$('.start',win).forEach(x=>x.classList.remove('start')));
+ L.forEach(x=>{const b=document.createElement('button');b.innerHTML='<i></i>';b.setAttribute('aria-label','Go to: '+x[1]);b.onclick=()=>{v.currentTime=x[0]+.05;v.play()};parts.append(b)});
+ const loop=()=>{
+  const t=v.currentTime;let k=0;while(k+1<L.length&&t>=L[k+1][0])k++;
+  if(k!==c){const old=$('p:not(.out)',box),q=document.createElement('p');q.textContent=L[k][1];if(old){old.className='out';setTimeout(()=>old.remove(),750);q.className='in';box.append(q);q.offsetHeight;q.className=''}else box.append(q);c=k}
+  [...parts.children].forEach((b,m)=>{b.style.flex=end(m)-L[m][0];b.firstChild.style.setProperty('--f',Math.min(1,Math.max(0,(t-L[m][0])/(end(m)-L[m][0]))))});
+  const r=f.raw(t);if(f.v)$('.raw',win).classList.toggle('gone',r<0);else $('.orig',win).classList.toggle('off',r<0);
+  if(r>=0&&o.readyState){if(Math.abs(o.currentTime-r)>.15)o.currentTime=r;if(v.paused!==o.paused)v.paused?o.pause():o.play().catch(()=>{})}else if(!o.paused)o.pause();
+  tick=requestAnimationFrame(loop)};
+ loop();
+}
+win.addEventListener('close',()=>{if(win.open)return;cancelAnimationFrame(tick);win.innerHTML='';document.body.classList.remove('locked');history.replaceState(null,'',location.pathname+location.search)});
+win.addEventListener('click',e=>{if(e.target===win)win.close()});
+// a link that ends in #jennifer, #spy ... opens that film directly
+if(films.some(f=>'#'+f.id===location.hash))open(location.hash.slice(1));
+}</script>
+<script>{const t=document.querySelector('.top'),s=()=>t.classList.toggle('solid',scrollY>40);addEventListener('scroll',s,{passive:true});s()}</script>
+</body></html>
