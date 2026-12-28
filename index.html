@@ -77,7 +77,7 @@ section.part{scroll-margin-top:-48px}
 .card small{display:block;font-size:15px;color:var(--soft);margin-top:5px}
 .card.mark .pic{outline:3px solid var(--blue);outline-offset:4px}
 #shorts{background:#f3f6fc;box-shadow:0 0 0 100vmax #f3f6fc;clip-path:inset(0 -100vmax);padding-block:clamp(56px,6vw,88px);margin-top:clamp(72px,9vw,132px);scroll-margin-top:0}
-.part p.eyebrow,.end p.eyebrow{margin:0 0 14px;max-width:none;line-height:1.5;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}.end p.eyebrow{color:#c6c6c0}.end .eyebrow::before{background:#6f8fff!important}
+.part p.eyebrow,.end p.eyebrow{margin:0 0 14px;max-width:none;line-height:1.5;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
 .row{position:relative;margin-top:40px}
 .shorts{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px;margin:-8px;scroll-padding-inline:8px}
@@ -103,16 +103,13 @@ section.part{scroll-margin-top:-48px}
 /* how */
 .how{grid-template-columns:repeat(4,minmax(0,1fr))}
 
-.trial{margin-top:18px;background:#fff;border:1px solid #e6e8ee;border-radius:16px;padding:clamp(28px,4vw,48px);text-align:center}.trial h3{font:500 clamp(26px,3vw,38px)/1.15 var(--head);letter-spacing:-.03em;margin-bottom:12px}.trial p{color:var(--soft)}.trial .acts{justify-content:center;margin-top:26px}
+.trial{margin-top:18px;background:#fff;border:1px solid #e6e8ee;border-radius:16px;padding:clamp(28px,4vw,48px);text-align:center}.trial h3{font:500 clamp(26px,3vw,38px)/1.15 var(--head);letter-spacing:-.03em;margin-bottom:12px}.trial p{color:var(--soft)}.trial .acts{justify-content:center;margin-top:26px}@media(max-width:600px){.trial .msg{width:220px;justify-content:center}}.trial h3{font-weight:700;font-size:clamp(32px,4.6vw,52px)}.try{margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}.try h4{font:500 clamp(21px,2.4vw,28px)/1.2 var(--head);letter-spacing:-.02em;margin:0 0 10px}
 
 .trial .msg{gap:10px;background:#fff;color:var(--ink);border:1px solid var(--line)}.trial .msg:hover{background:var(--bg)}.msg svg{width:24px;height:24px;flex:none}
 
 .trial .addr{margin-top:18px;font-size:15px;overflow-wrap:anywhere}.addr span{color:var(--ink);user-select:all}
 
-.end{background:var(--ink);color:#fff;margin-top:clamp(80px,10vw,140px);padding:clamp(48px,6vw,88px) 0 32px}
-.end p{color:#c6c6c0;margin:18px 0 12px}
-.end .mail{font:500 clamp(21px,3vw,42px)/1.2 var(--head);letter-spacing:-.03em;overflow-wrap:anywhere;text-underline-offset:.16em;text-decoration-thickness:2px}
-.end .fine{font-size:14px;color:#a3a39d;margin-top:clamp(40px,5vw,72px);max-width:80ch}
+.end{margin-top:clamp(56px,7vw,96px);padding:0 0 28px}.end .fine{font-size:13px;color:var(--soft);max-width:80ch;margin:0 auto;text-align:center}
 
 /* window with the full film */
 dialog{border:0;padding:0;margin:auto;color:var(--ink);background:radial-gradient(120% 140% at 22% 0%,#f6f2ea 0%,#eee8dc 50%,#e4dccc 100%);border-radius:18px;width:min(1320px,96vw,calc((100dvh - 180px)*2.5));max-width:none;max-height:97dvh;overflow:auto}
@@ -163,24 +160,31 @@ dialog::backdrop{background:rgba(15,15,14,.72)}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:34px}.how{grid-template-columns:minmax(0,1fr)}.bar b{font-size:18px}.bar button{padding:10px 12px}}
 @media(max-width:520px){.stage{aspect-ratio:9/10;--es:translate(26.3%,-8.93%) scale(1.116);--rs:translate(-130.1%,-79.4%) scale(1.838)}.pair.edit{left:4%;top:8%;width:56%}.pair.raw{left:63%;top:43.2%;width:34%}.none{font-size:13px;padding:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pair,.note p{transition:none}}
+.why{font-size:14px;font-weight:600;line-height:1.5;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:30px 0 6px}.reasons{list-style:none;margin:0;padding:0}.reasons li{border-top:1px solid var(--line);padding:16px 0}.reasons h4{font:500 21px/1.25 var(--head);letter-spacing:-.02em;margin:0 0 4px}.about .reasons p{margin:0;font-size:16px;color:var(--soft)}
 </style></head><body>
 
-<div class="top"><div class="wrap"><b><a href="#top">Khashayar</a></b><nav><a href="#work">YouTube</a><a href="#shorts">Shorts</a><a href="#tools">Tools</a><a href="#services">What I do</a><a href="#how">How I work</a><a href="#about">About</a></nav><a class="btn" href="#contact">Contact me</a></div></div>
+<div class="top"><div class="wrap"><b><a href="#top">Khashayar</a></b><nav><a href="#work">YouTube</a><a href="#shorts">Shorts</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#services">What I do</a></nav><a class="btn" href="#how">How to start</a></div></div>
 
 <main class="wrap" id="top">
 <section class="start">
  <div class="hero"><div class="wrap copy"><p class="name">Khashayar · Video editor</p><h1>Be seen.<br>Be valued.</h1>
- <p class="lede">I edit videos for experts<br>who teach on camera.</p><div class="acts"><a class="btn" href="#contact">Send me a video</a><a class="btn ghost" href="#work">See my work</a></div><p class="proof"><b>700+</b> short videos edited in 3 years</p></div>
+ <p class="lede">I edit videos for experts<br>who teach on camera.</p><div class="acts"><a class="btn" href="#how">How to start</a><a class="btn ghost" href="#work">See my work</a></div><p class="proof"><b>700+</b> short videos edited in 3 years</p></div>
  <img src="media/me.jpg" width="2092" height="1176" alt="Khashayar"></div>
  <ul class="fields" aria-label="Main fields"><li>Business</li><li>Real estate</li><li>Finance</li><li>Psychology</li></ul>
 </section>
 
-<section class="part" id="work"><p class="eyebrow">Work</p><h2>YouTube videos</h2><p class="sub">Open a film to see it next to the original, with the reason for each edit.</p><div class="grid"></div></section>
+<section class="part" id="work"><p class="eyebrow">Work</p><h2>YouTube videos</h2><p class="sub">Personal re-edits, not client work. Open a film to see it next to the original, with the reason for each edit.</p><div class="grid"></div></section>
 
 <section class="part" id="shorts"><p class="eyebrow">Short videos</p><h2>700+ short videos edited.</h2><p class="sub">Paid client work for content agencies. Tap a video to see it next to the raw footage.</p>
 <div class="row"><button class="arrow prev" aria-label="Previous video">&#8249;</button><div class="shorts"></div><button class="arrow next-short" aria-label="Next video">&#8250;</button></div></section>
 
-<section class="part" id="tools"><p class="eyebrow">Tools</p><h2>Tools I use</h2><p class="sub">I use AI to work faster and try more ideas. The taste and the final decisions come from my own experience. If you don't want AI on your video, just tell me.</p><ul class="tools">
+<section class="part about" id="about"><img class="face" src="media/me-about.jpg" width="995" height="1244" alt="Khashayar leaning on a wall"><div><p class="eyebrow">About</p><h2>I edit so your viewers stay, and understand.</h2>
+<p>I'm Khashayar, a video editor and motion designer. In three years I've edited more than 700 short videos, most of them people talking to camera. That taught me where viewers get lost and how to keep a point clear. Now I bring that to longer YouTube videos.</p>
+<h3 class="why">Why work with me</h3><ul class="reasons">
+<li><h4>I study before I edit</h4><p>I look at your project, your field and your audience. Then I study the most successful channels in your field to see what keeps people watching, and choose visuals that fit your viewers.</p></li>
+<li><h4>Good looking, and clear</h4><p>Every visual has to look right and make your point easier to follow. If it does neither, it goes.</p></li>
+<li><h4>Experience first, then AI</h4><p>Three years of editing tell me what works. I use AI to work faster and try more ideas, never to fill your video with generic AI visuals.</p></li></ul></div></section>
+<section class="part" id="tools"><p class="eyebrow">Tools</p><h2>Tools I use</h2><p class="sub">Speed and quality matter to you. So I get the most out of every tool, and let three years of editing make the final calls. If you don't want AI on your video, just tell me.</p><ul class="tools">
 <li><i style="background:#00005b;color:#9999ff">Pr</i><h3>Premiere Pro</h3><p>Cutting, pacing, sound and color.</p></li>
 <li><i style="background:#00005b;color:#9999ff">Ae</i><h3>After Effects</h3><p>Explainer graphics, B-roll, motion, captions and design.</p></li>
 <li><i style="background:#d97757;color:#fff">C</i><h3>Claude</h3><p>Planning, a faster process and better visual quality.</p></li>
@@ -192,20 +196,16 @@ dialog::backdrop{background:rgba(15,15,14,.72)}
 <li><span class="no">3</span><h3>Show the idea</h3><p>Moving graphics and the images you ask for, so your viewers understand more and enjoy watching.</p></li>
 </ul></section>
 
-<section class="part" id="how"><p class="eyebrow">Process</p><h2>How I work</h2><ol class="serv how">
+<section class="part" id="how"><p class="eyebrow">Process</p><h2>How to start</h2><ol class="serv how">
 <li><span class="no">1</span><h3>You send it</h3><p>Your footage, and one video whose style you like.</p></li>
 <li><span class="no">2</span><h3>We agree</h3><p>You get a fixed price and a delivery date before I start.</p></li>
 <li><span class="no">3</span><h3>I edit</h3><p>You get a full edit: cut, graphics and sound.</p></li>
 <li><span class="no">4</span><h3>You adjust</h3><p>Two rounds of changes, then the final files.</p></li></ol>
-<div class="trial"><h3>Not sure I'm the right editor for you?</h3><p>The best way to find out is to see your own footage edited.<br>Your first trial is free: up to 60 seconds, one round of changes.</p><div class="acts"><a class="btn msg" href="https://wa.me/Khashayar_editor?text=Hi%20Khashayar%2C%20I%27d%20like%20a%20free%20trial%20edit%20to%20see%20if%20we%20can%20work%20together." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 1a11 11 0 0 0-9.500 16.500L1 23l5.700-1.500A11 11 0 1 0 12 1z"/><path fill="#fff" transform="translate(5.400 5.400) scale(.55)" d="M6.62 10.79c1.44 2.830 3.76 5.140 6.590 6.590l2.200-2.200c.27-.27.67-.36 1.020-.240 1.120.37 2.330.57 3.570.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.610 21 3 13.390 3 4c0-.55.45-1 1-1h3.500c.55 0 1 .45 1 1 0 1.250.2 2.450.57 3.570.11.35.03.74-.25 1.020l-2.200 2.200z"/></svg>WhatsApp</a><a class="btn msg" href="https://t.me/Khashayar_editor?text=Hi%20Khashayar%2C%20I%27d%20like%20a%20free%20trial%20edit%20to%20see%20if%20we%20can%20work%20together." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#229ED9"/><path fill="#fff" d="M5.200 11.600l11.900-4.600c.6-.2 1.1.15.9 1l-2 9.500c-.15.7-.55.85-1.1.55l-3.050-2.250-1.450 1.400c-.2.2-.3.3-.6.3l.2-3.100 5.600-5.050c.25-.2-.05-.35-.4-.15l-6.900 4.350-3-.95c-.65-.2-.65-.65-.1-1z"/></svg>Telegram</a><a class="btn msg" href="mailto:khashayarhajizadeh789@gmail.com?subject=Free%20trial%20edit&amp;body=Hi%20Khashayar%2C%20I%27d%20like%20a%20free%20trial%20edit%20to%20see%20if%20we%20can%20work%20together."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2450e0" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 6.500l9 7 9-7"/></svg>Email</a></div><p class="addr">Or write to <span>khashayarhajizadeh789@gmail.com</span></p></div></section>
-<section class="part about" id="about"><img class="face" src="media/me-about.jpg" width="995" height="1244" alt="Khashayar leaning on a wall"><div><p class="eyebrow">About</p><h2>I'm an editor, motion designer and AI expert.</h2>
-<p>I've been editing for three years: more than 700 short videos, most of them people talking to camera. That taught me where viewers get lost, and how to keep a point clear.</p>
-<p>Now I bring that to longer YouTube videos.</p></div></section>
+<div class="trial"><h3>Get started now.</h3><p class="lead">Let's see how I can help you.<br>Send me the details of your work here.</p><div class="acts"><a class="btn msg" href="https://wa.me/Khashayar_editor?text=Hi%20Khashayar%2C%20I%27d%20like%20to%20talk%20about%20my%20videos." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 1a11 11 0 0 0-9.500 16.500L1 23l5.700-1.500A11 11 0 1 0 12 1z"/><path fill="#fff" transform="translate(5.400 5.400) scale(.55)" d="M6.62 10.79c1.44 2.830 3.76 5.140 6.590 6.590l2.200-2.200c.27-.27.67-.36 1.020-.240 1.120.37 2.330.57 3.570.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.610 21 3 13.390 3 4c0-.55.45-1 1-1h3.500c.55 0 1 .45 1 1 0 1.250.2 2.450.57 3.570.11.35.03.74-.25 1.020l-2.200 2.200z"/></svg>WhatsApp</a><a class="btn msg" href="https://t.me/Khashayar_editor?text=Hi%20Khashayar%2C%20I%27d%20like%20to%20talk%20about%20my%20videos." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#229ED9"/><path fill="#fff" d="M5.200 11.600l11.900-4.600c.6-.2 1.1.15.9 1l-2 9.500c-.15.7-.55.85-1.1.55l-3.050-2.250-1.450 1.400c-.2.2-.3.3-.6.3l.2-3.100 5.600-5.050c.25-.2-.05-.35-.4-.15l-6.900 4.350-3-.95c-.65-.2-.65-.65-.1-1z"/></svg>Telegram</a><a class="btn msg" href="mailto:khashayarhajizadeh789@gmail.com?subject=My%20videos&amp;body=Hi%20Khashayar%2C%20I%27d%20like%20to%20talk%20about%20my%20videos."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2450e0" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 6.500l9 7 9-7"/></svg>Email</a></div><p class="addr">Or write to <span>khashayarhajizadeh789@gmail.com</span></p><div class="try"><h4>Not sure I'm the right editor for you?</h4><p>The best way to find out is to see your own footage edited.<br>Your first trial is free: up to 30 seconds, one round of changes.</p></div></div></section>
+
 </main>
 
-<footer class="end" id="contact"><div class="wrap"><p class="eyebrow">Contact</p><h2>Send me a video</h2><p>I'll tell you the first thing I would change.</p>
-<a class="mail" href="mailto:khashayarhajizadeh789@gmail.com">khashayarhajizadeh789@gmail.com</a>
-<p class="fine">The four YouTube films are personal re-edits of other creators' videos, made to show my work. They were never published on those channels, and I am not affiliated with them.</p></div></footer>
+<footer class="end"><div class="wrap"><p class="fine">The four YouTube films are personal re-edits of other creators' videos, made to show my work. They were never published on those channels, and I am not affiliated with them.</p></div></footer>
 
 <dialog aria-labelledby="wt"></dialog>
 
@@ -222,15 +222,6 @@ const films=[
 [69,'The picture goes dark here, because this is the exception to her rule.'],
 [76,'Two questions are easy to miss by ear. Now you can read both.'],
 [85,'It ends on her face, for the advice she wants you to remember.']]},
-{id:'orion',t:'Kill the romance',from:'Orion Taraban / PsycHacks',time:'0:52',raw:t=>t,notes:[
-[0,"Opens on what he used to believe. The rest of the video takes it apart."],
-[2.7,"He names three things. The list keeps all three in view."],
-[6.7,"Full screen for one line: this is the belief that goes wrong."],
-[10.3,"Back to his face. What he hoped for needs no graphic."],
-[17,"One small slash shows that it didn't go as he expected."],
-[19.7,"Only his face here. He is explaining the lesson he got wrong."],
-[26.1,"He keeps trying harder. The messages get longer and no reply comes."],
-[37.7,"He starts to doubt himself. No graphics here, only his face."]]},
 {id:'dan',t:'Grow without more money',from:'Dan Martell',time:'1:09',raw:t=>t<6.76||t>=11.47?t:-1,notes:[
 [0,"Opens on a problem the viewer has: you are your own assistant."],
 [6.8,"A fast teaser says who he is, in under five seconds."],
@@ -241,6 +232,15 @@ const films=[
 [46.8,"Third step. The first two stay on screen, so you don't lose them."],
 [51,"Busy, then empty, then marketing again. One line shows the cycle."],
 [62,"It ends on him, with the reason to do all this."]]},
+{id:'orion',t:'Kill the romance',from:'Orion Taraban / PsycHacks',time:'0:52',raw:t=>t,notes:[
+[0,"Opens on what he used to believe. The rest of the video takes it apart."],
+[2.7,"He names three things. The list keeps all three in view."],
+[6.7,"Full screen for one line: this is the belief that goes wrong."],
+[10.3,"Back to his face. What he hoped for needs no graphic."],
+[17,"One small slash shows that it didn't go as he expected."],
+[19.7,"Only his face here. He is explaining the lesson he got wrong."],
+[26.1,"He keeps trying harder. The messages get longer and no reply comes."],
+[37.7,"He starts to doubt himself. No graphics here, only his face."]]},
 {id:'shane',t:'Free grants, without the middleman',from:'Shane Hummus',time:'1:07',raw:t=>t<5.13?t+.133:t+.267,notes:[
 [0,"Opens on what you lose. Time, money and energy run out as he names them."],
 [5.1,"The icons go. He makes his point straight to you."],
@@ -293,7 +293,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedi
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
 // cards
-const card=f=>`<button class="card" id="c-${f.id}" data-id="${f.id}"><span class="pic">${f.v?`<span class="tag">${f.tag}</span><span class="play"></span>`:''}<img src="media/${f.id}-card.jpg" alt=""><video src="media/${f.id}-loop.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span><span class="t"><span>${f.t}</span>${f.v?'':`<span>${f.time}</span>`}</span><small>${f.v?f.sub:`Personal re-edit. Original: ${f.from}`}</small></button>`;
+const card=f=>`<button class="card" id="c-${f.id}" data-id="${f.id}" aria-label="${f.t}"><span class="pic">${f.v?`<span class="tag">${f.tag}</span><span class="play"></span>`:''}<img src="media/${f.id}-card.jpg" alt=""><video src="media/${f.id}-loop.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span></button>`;
 $('.grid').innerHTML=films.filter(f=>!f.v).map(card).join('');
 $('.shorts').insertAdjacentHTML('beforeend',films.filter(f=>f.v).map(card).join(''));
 {const s=$('.shorts'),p=$('.arrow.prev'),n=$('.arrow.next-short'),set=()=>{p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft>s.scrollWidth-s.clientWidth-4},go=d=>s.scrollBy({left:d*(s.firstElementChild.offsetWidth+parseFloat(getComputedStyle(s).columnGap)),behavior:calm?'auto':'smooth'});
